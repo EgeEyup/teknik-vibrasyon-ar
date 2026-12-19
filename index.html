@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr" data-model="yukleniyor" data-ar="bekliyor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRM 500, gerçek boyutunda 3D ve AR</title>
+  <meta name="description" content="VRM 500 yuvarlak vibrasyonlu yüzey işlem makinesini 3D inceleyin, telefonunuzla odanızda gerçek boyutunda görün.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e1e4e7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='%23e1e4e7' stroke='%238e0f18' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%233e5167'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Sürümü değiştirirken main.js içindeki adresi de değiştirin. -->
+  <link rel="modulepreload" href="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+
+<main>
+  <section class="ilk">
+    <header class="kimlik">
+      <p class="uretici">Kromaş</p>
+      <h1>VRM 500</h1>
+      <p class="tur">Yuvarlak vibrasyonlu yüzey işlem makinesi</p>
+    </header>
+
+    <model-viewer
+      src="models/vrm500.glb"
+      ios-src="models/vrm500.usdz"
+      poster="models/poster.webp"
+      loading="eager"
+      alt="VRM 500 yuvarlak vibrasyonlu yüzey işlem makinesinin 3D modeli: paslanmaz çelik kazan, koyu kırmızı kenar, mavi şerit ve mavi-gri gövde."
+      a11y='{"front":"Önden görünüş","back":"Arkadan görünüş","left":"Soldan görünüş","right":"Sağdan görünüş","upper-front":"Üst önden görünüş","upper-back":"Üst arkadan görünüş","upper-left":"Üst soldan görünüş","upper-right":"Üst sağdan görünüş","lower-front":"Alt önden görünüş","lower-back":"Alt arkadan görünüş","lower-left":"Alt soldan görünüş","lower-right":"Alt sağdan görünüş","interaction-prompt":"Döndürmek için fareyi, dokunmayı veya ok tuşlarını kullanın"}'
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="fixed"
+      ar-placement="floor"
+      camera-controls
+      touch-action="pan-y"
+      camera-orbit="15deg 70deg 100%"
+      camera-target="auto 0.42m auto"
+      min-camera-orbit="auto 12deg auto"
+      max-camera-orbit="auto 89deg 150%"
+      shadow-intensity="1"
+      shadow-softness="0.8"
+      tone-mapping="neutral">
+
+      <button type="button" slot="ar-button" class="ar-dugme" aria-describedby="ar-aciklama">
+        <span>Odanızda görün</span>
+        <span class="olcek">1:1</span>
+      </button>
+
+      <div slot="progress-bar" class="yukleme">
+        <p id="yukleme-metni">Model yükleniyor</p>
+        <div class="cubuk" role="progressbar" aria-labelledby="yukleme-metni" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      </div>
+
+      <!-- Yalnızca tarayıcı içi AR oturumunda, kamera görüntüsünün üstünde görünür. -->
+      <p class="ar-ipucu ar-ipucu-ara">Telefonu zemine tutup yavaşça gezdirin.</p>
+      <p class="ar-ipucu ar-ipucu-yerlesti">Taşımak için makineyi sürükleyin, döndürmek için iki parmağınızı çevirin.</p>
+      <button type="button" slot="exit-webxr-ar-button" class="ar-kapat">AR'ı kapat</button>
+
+      <div class="hata" role="alert">
+        <p class="hata-baslik"></p>
+        <p class="hata-metni"></p>
+        <button type="button" class="yeniden">Yeniden dene</button>
+      </div>
+    </model-viewer>
+
+    <div class="bilgi">
+      <div class="ar-var" id="ar-aciklama">
+        <p class="vurgu">Telefonu zemine tutup yavaşça gezdirin.</p>
+        <p>Makine gerçek boyutunda görünür, yaklaşık 2 × 2 m boş zemin gerekir.</p>
+      </div>
+
+      <div class="ar-yok">
+        <p class="vurgu">Bu cihazda AR açılmıyor.</p>
+        <p id="ar-yok-metni">Makineyi burada döndürüp yakınlaştırabilirsiniz. Odanızda gerçek boyutunda görmek için bu sayfayı telefonunuzda açın; yaklaşık 2 × 2 m boş zemin gerekir.</p>
+        <figure class="qr" hidden>
+          <img alt="Bu sayfayı açan QR kodu" width="168" height="168">
+          <figcaption>Telefonunuzun kamerasıyla okutun.</figcaption>
+        </figure>
+      </div>
+
+      <p class="ar-durum" role="status"></p>
+      <noscript><p class="vurgu">3D görünüm ve AR için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+    </div>
+  </section>
+
+  <section class="taban" aria-labelledby="teknik">
+    <div class="serit"><h2 id="teknik">Teknik bilgiler</h2></div>
+
+    <div class="taban-ic">
+      <table>
+        <tbody>
+          <tr><th scope="row">Kapasite</th><td>500 litre</td></tr>
+          <tr><th scope="row">Ağırlık</th><td>905 kg</td></tr>
+          <tr><th scope="row">Genişlik</th><td>1639 mm</td></tr>
+          <tr><th scope="row">Uzunluk</th><td>1635 mm</td></tr>
+          <tr><th scope="row">Yükseklik</th><td>1180 mm</td></tr>
+          <tr><th scope="row">Boşaltma yüksekliği</th><td>1019 mm</td></tr>
+          <tr><th scope="row">İç çap</th><td>1300 mm</td></tr>
+          <tr><th scope="row">İşlem alanı genişliği</th><td>370 mm</td></tr>
+          <tr><th scope="row">Motor gücü</th><td>4 kW</td></tr>
+          <tr><th scope="row">Motor devri</th><td>1500 d/d (50 Hz)</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="plan">
+        <!-- Ölçek: 1 birim = 1/0,13 mm. 2000 mm = 260, 1639 mm = 213, 1635 mm = 212,6, 1300 mm = 169 -->
+        <svg viewBox="0 0 360 356" role="img" aria-label="Üstten görünüş: makine 1639 × 1635 mm yer kaplar, çevresindeki boş zemin 2 × 2 metredir.">
+          <rect class="zemin" x="36" y="40" width="260" height="260"/>
+          <rect class="ayak-izi" x="59.5" y="63.7" width="213" height="212.6"/>
+          <circle class="kazan" cx="166" cy="170" r="84.5"/>
+          <path class="eksen" d="M166 74v192M70 170h192"/>
+
+          <path class="uzanti" d="M36 34V14M296 34V14M59.5 282v48M272.5 282v48M278 63.7h48M278 276.3h48"/>
+          <path class="olcu" d="M36 20h260M59.5 324h213M320 63.7v212.6"/>
+          <path class="ok" d="M36 20l9-3v6zM296 20l-9-3v6zM59.5 324l9-3v6zM272.5 324l-9-3v6zM320 63.7l-3 9h6zM320 276.3l-3-9h6z"/>
+
+          <text x="166" y="13">2 m boş zemin</text>
+          <text x="166" y="344">1639 mm</text>
+          <text transform="translate(340 170) rotate(-90)">1635 mm</text>
+          <g class="etiket"><rect x="122" y="156" width="88" height="28"/><text x="166" y="175">Ø 1300 mm</text></g>
+        </svg>
+        <figcaption>Üstten görünüş, şematik. Kesikli çizgi AR için gereken boş zemini gösterir.</figcaption>
+      </figure>
+    </div>
+
+    <p class="dipnot">3D model, sayfadaki ölçülere göre hazırlanmış bir gösterimdir.</p>
+  </section>
+</main>
+
+</body>
+</html>
