@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Türkçe metinler bu dosyada, İngilizceleri main.js içindeki EN sözlüğünde durur (data-t anahtarıyla eşleşir). -->
   <title data-t="baslik">Teknik Vibrasyon AR: vibrasyon makinesini atölyenizde görün</title>
-  <meta name="description" data-t-attr="content:aciklama" content="Teknik Vibrasyon: çalışan vibrasyon makinesini 3D inceleyin, telefonunuzun kamerasıyla kendi atölyenizde gerçek boyutunda görün.">
+  <meta name="description" data-t-attr="content:aciklama" content="Teknik Vibrasyon: çalışan vibrasyon makinesini 3D inceleyin, telefonunuzun kamerasıyla kendi atölyenizde 1:5 ölçekle görün.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -34,8 +34,8 @@
 
     <section class="sahne" aria-label="3D model" data-t-attr="aria-label:sahne">
       <model-viewer
-        src="models/teknik-vibrasyon.glb"
-        ios-src="models/teknik-vibrasyon.usdz"
+        src="models/teknik-vibrasyon-1-5.glb"
+        ios-src="models/teknik-vibrasyon-1-5.usdz"
         poster="models/poster.webp"
         loading="eager"
         autoplay
@@ -49,8 +49,8 @@
         camera-controls
         touch-action="pan-y"
         camera-orbit="30deg 55deg 100%"
-        camera-target="auto 0.55m auto"
-        min-camera-orbit="auto 12deg 1.2m"
+        camera-target="auto 0.11m auto"
+        min-camera-orbit="auto 12deg 0.24m"
         max-camera-orbit="auto 89deg 150%"
         min-field-of-view="8deg"
         shadow-intensity="1"
@@ -66,7 +66,7 @@
         </div>
 
         <!-- Yalnızca tarayıcı içi AR oturumunda, kamera görüntüsünün üstünde görünür. -->
-        <p class="ar-ipucu ar-ipucu-ara" data-t="ipucuAra">Telefonu zemine tutup yavaşça gezdirin.</p>
+        <p class="ar-ipucu ar-ipucu-ara" data-t="ipucuAra">Telefonu zemine veya masaya tutup yavaşça gezdirin.</p>
         <p class="ar-ipucu ar-ipucu-yerlesti" data-t="ipucuYerlesti">Taşımak için makineyi sürükleyin, döndürmek için iki parmağınızı çevirin.</p>
         <button type="button" slot="exit-webxr-ar-button" class="ar-kapat" data-t="arKapat">AR'ı kapat</button>
 
@@ -79,9 +79,9 @@
 
       <div class="kaide">
         <div class="gorunumler" role="group" aria-label="Görünüm" data-t-attr="aria-label:gorunum">
-          <button type="button" aria-pressed="true" data-gorunum="genel" data-orbit="30deg 55deg 100%" data-target="auto 0.55m auto" data-fov="auto" data-t="genel">Tümü</button>
-          <button type="button" aria-pressed="false" data-gorunum="kazan" data-orbit="62deg 32deg 2.6m" data-target="0.3m 0.85m 0.02m" data-fov="26deg" data-t="kazan">Kazanın içi</button>
-          <button type="button" aria-pressed="false" data-gorunum="yaylar" data-orbit="14deg 80deg 2.2m" data-target="0.1m 0.53m 0.35m" data-fov="20deg" data-t="yaylar">Yaylar</button>
+          <button type="button" aria-pressed="true" data-gorunum="genel" data-orbit="30deg 55deg 100%" data-target="auto 0.11m auto" data-fov="auto" data-t="genel">Tümü</button>
+          <button type="button" aria-pressed="false" data-gorunum="kazan" data-orbit="62deg 32deg 0.52m" data-target="0.06m 0.17m 0.004m" data-fov="26deg" data-t="kazan">Kazanın içi</button>
+          <button type="button" aria-pressed="false" data-gorunum="yaylar" data-orbit="14deg 80deg 0.44m" data-target="0.02m 0.106m 0.07m" data-fov="20deg" data-t="yaylar">Yaylar</button>
         </div>
         <div class="anlatim" aria-live="polite">
           <p data-anlatim="genel" data-acik data-t="genelMetin">Gerçek ölçüsü: 1,64 × 1,65 m taban alanı, 1,21 m yükseklik.</p>
@@ -95,9 +95,9 @@
       <div class="ar-var">
         <button type="button" class="ar-dugme" aria-describedby="ar-aciklama">
           <span data-t="arDugme">AR ile görün</span>
-          <span class="olcek">1:1</span>
+          <span class="olcek">1:5</span>
         </button>
-        <p id="ar-aciklama" data-t="arAciklama">Telefonu zemine tutup yavaşça gezdirin. Makine gerçek boyutunda yerleşir; yaklaşık 2 × 2 m boş alan gerekir.</p>
+        <p id="ar-aciklama" data-t="arAciklama">Telefonu zemine veya masaya tutup yavaşça gezdirin. Makine 1:5 ölçekle yerleşir: 33 × 33 cm taban, 24 cm yükseklik.</p>
       </div>
 
       <div class="ar-yok">

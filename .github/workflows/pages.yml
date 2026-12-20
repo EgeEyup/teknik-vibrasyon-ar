@@ -27,7 +27,7 @@ jobs:
 
       - name: Yayınlanacak dosyaları topla
         run: |
-          for f in models/teknik-vibrasyon.glb models/teknik-vibrasyon.usdz models/poster.webp; do
+          for f in models/teknik-vibrasyon-1-5.glb models/teknik-vibrasyon-1-5.usdz models/poster.webp; do
             test -s "$f" || { echo "::error::Eksik dosya: $f"; exit 1; }
           done
           mkdir _site

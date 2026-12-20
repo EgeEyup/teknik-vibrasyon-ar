@@ -20,7 +20,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const EN = {
   baslik: 'Teknik Vibrasyon AR: see the vibratory finishing machine in your workshop',
-  aciklama: 'Teknik Vibrasyon: explore a running vibratory finishing machine in 3D and see it at full size in your own workshop through your phone camera.',
+  aciklama: 'Teknik Vibrasyon: explore a running vibratory finishing machine in 3D and see it at 1:5 scale in your own workshop through your phone camera.',
   dilSecimi: 'Language',
   h1: 'See the vibratory finishing machine in your own workshop',
   sahne: '3D model',
@@ -33,7 +33,7 @@ const EN = {
     'lower-left': 'View from the lower left', 'lower-right': 'View from the lower right',
     'interaction-prompt': 'Use the mouse, touch or arrow keys to rotate the model',
   }),
-  ipucuAra: 'Point your phone at the floor and move it slowly.',
+  ipucuAra: 'Point your phone at the floor or a table and move it slowly.',
   ipucuYerlesti: 'Drag the machine to move it, twist with two fingers to rotate it.',
   arKapat: 'Close AR',
   yeniden: 'Try again',
@@ -45,7 +45,7 @@ const EN = {
   kazanMetin: 'Parts circulate together with the abrasive media. This friction removes burrs and roughness.',
   yaylarMetin: 'The bowl vibrates on the springs while the base stays still. This vibration is what moves the media.',
   arDugme: 'View in AR',
-  arAciklama: 'Point your phone at the floor and move it slowly. The machine appears at full size; you need about 2 × 2 m of clear floor.',
+  arAciklama: 'Point your phone at the floor or a table and move it slowly. The machine appears at 1:5 scale: 33 × 33 cm footprint, 24 cm high.',
   qrAlt: 'QR code that opens this page',
   hizmetler: 'Our contract surface finishing services',
   capak: 'Deburring',

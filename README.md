@@ -1,6 +1,6 @@
 # Teknik Vibrasyon, 3D ve AR sayfası
 
-[Teknik Vibrasyon](https://teknikvibrasyon.com/) için hazırlanmış tek sayfalık statik site. Çalışan bir yuvarlak vibrasyon makinesini tarayıcıda 3D gösterir, telefonda gerçek boyutuyla (1:1) bulunduğunuz yere yerleştirir. Sayfa Türkçe ve İngilizcedir. Ziyaretçi QR kodu okutur; uygulama kurmaz.
+[Teknik Vibrasyon](https://teknikvibrasyon.com/) için hazırlanmış tek sayfalık statik site. Çalışan bir yuvarlak vibrasyon makinesini tarayıcıda 3D gösterir, telefonda 1:5 ölçekle bulunduğunuz yere yerleştirir. Sayfa Türkçe ve İngilizcedir. Ziyaretçi QR kodu okutur; uygulama kurmaz.
 
 - **Android:** Chrome, AR destekli telefon (WebXR veya Scene Viewer)
 - **iPhone / iPad:** Safari (AR Quick Look)
@@ -11,8 +11,9 @@
 | Yol | Ne işe yarar |
 | --- | --- |
 | `index.html`, `style.css`, `main.js` | Sayfa |
-| `logo.png`, `favicon.png` | Firma logosu ve sekme simgesi | Web ve Android modeli |
-| `models/teknik-vibrasyon.usdz` | iPhone / iPad modeli |
+| `logo.png`, `favicon.png` | Firma logosu ve sekme simgesi |
+| `models/teknik-vibrasyon-1-5.glb` | Web ve Android modeli (1:5 ölçek) |
+| `models/teknik-vibrasyon-1-5.usdz` | iPhone / iPad modeli (1:5 ölçek) |
 | `models/poster.webp` | Model inene kadar görünen ilk kare |
 | `qr.svg` | Sayfanın bilgisayarda gösterdiği QR kodu |
 | `qr/make_qr.mjs` | QR kodunu üreten betik |
@@ -27,7 +28,7 @@
 ## Modeli değiştirmek
 
 1. Yeni dosyaları aynı adlarla `models/` klasörüne koyun. `.glb` ve `.usdz` aynı modelin iki biçimidir, ikisini birlikte değiştirin.
-2. Ölçü birimi metre, zemin `y = 0` olmalı. AR'da boyut değiştirilemez, dosyadaki ölçü neyse o görünür.
+2. Ölçü birimi metre, zemin `y = 0` olmalı. AR'da boyut değiştirilemez, dosyadaki ölçü neyse o görünür. Şimdiki dosyalar 1:5 ölçeklidir: 33 × 33 cm taban, 24 cm yükseklik. Ölçek değişirse dosyalara yeni ad verip `index.html` ve `pages.yml` içindeki adları da güncelleyin; yoksa telefonlar bir süre önbellekteki eski ölçüyü gösterebilir.
 3. `poster.webp` saydam arka planlı ve `index.html` içindeki `camera-orbit` açısından alınmış olmalı; yoksa model açılırken görüntü sıçrar.
 4. Ölçüler değiştiyse iki dildeki `genelMetin` ve `arAciklama` metinlerini, `index.html` içindeki görünüm düğmelerinin kamera değerlerini (`data-orbit`, `data-target`, `data-fov`) de güncelleyin.
 5. Çalışma animasyonu `.glb` içinde tek klip (`Calisma`, 3 sn döngü) olmalı; sayfa ilk klibi `autoplay` ile oynatır. `.usdz` aynı hareketi taşır, iPhone kendiliğinden oynatır.
