@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VRM 500, gerçek boyutunda 3D ve AR</title>
-  <meta name="description" content="VRM 500 yuvarlak vibrasyonlu yüzey işlem makinesini 3D inceleyin, telefonunuzla odanızda gerçek boyutunda görün.">
+  <!-- Türkçe metinler bu dosyada, İngilizceleri main.js içindeki EN sözlüğünde durur (data-t anahtarıyla eşleşir). -->
+  <title data-t="baslik">Teknik Vibrasyon AR: vibrasyon makinesini atölyenizde görün</title>
+  <meta name="description" data-t-attr="content:aciklama" content="Teknik Vibrasyon: çalışan vibrasyon makinesini 3D inceleyin, telefonunuzun kamerasıyla kendi atölyenizde gerçek boyutunda görün.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#e1e4e7">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='%23e1e4e7' stroke='%238e0f18' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%233e5167'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;family=Saira+Extra+Condensed:wght@600;800&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 
   <!-- Sürümü değiştirirken main.js içindeki adresi de değiştirin. -->
@@ -19,121 +20,124 @@
 </head>
 <body>
 
-<main>
-  <section class="ilk">
-    <header class="kimlik">
-      <p class="uretici">Kromaş</p>
-      <h1>VRM 500</h1>
-      <p class="tur">Yuvarlak vibrasyonlu yüzey işlem makinesi</p>
-    </header>
+<div class="ilk">
+  <header class="ust">
+    <a class="logo" href="https://teknikvibrasyon.com/"><img src="logo.png" width="381" height="293" alt="Teknik Vibrasyon"></a>
+    <div class="dil" role="group" aria-label="Dil seçimi" data-t-attr="aria-label:dilSecimi">
+      <button type="button" data-dil="tr" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+      <button type="button" data-dil="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
-    <model-viewer
-      src="models/vrm500.glb"
-      ios-src="models/vrm500.usdz"
-      poster="models/poster.webp"
-      loading="eager"
-      autoplay
-      alt="VRM 500 yuvarlak vibrasyonlu yüzey işlem makinesinin çalışırken 3D modeli: yaylar üzerinde titreşen paslanmaz çelik kazan, içinde dönen aşındırıcı taşlar, koyu kırmızı kenar, mavi şerit ve mavi-gri gövde."
-      a11y='{"front":"Önden görünüş","back":"Arkadan görünüş","left":"Soldan görünüş","right":"Sağdan görünüş","upper-front":"Üst önden görünüş","upper-back":"Üst arkadan görünüş","upper-left":"Üst soldan görünüş","upper-right":"Üst sağdan görünüş","lower-front":"Alt önden görünüş","lower-back":"Alt arkadan görünüş","lower-left":"Alt soldan görünüş","lower-right":"Alt sağdan görünüş","interaction-prompt":"Döndürmek için fareyi, dokunmayı veya ok tuşlarını kullanın"}'
-      ar
-      ar-modes="webxr scene-viewer quick-look"
-      ar-scale="fixed"
-      ar-placement="floor"
-      camera-controls
-      touch-action="pan-y"
-      camera-orbit="30deg 55deg 100%"
-      camera-target="auto 0.42m auto"
-      min-camera-orbit="auto 12deg auto"
-      max-camera-orbit="auto 89deg 150%"
-      shadow-intensity="1"
-      shadow-softness="0.8"
-      tone-mapping="neutral">
+  <main class="ar">
+    <h1 data-t="h1">Vibrasyon makinesini kendi atölyenizde görün</h1>
 
-      <button type="button" slot="ar-button" class="ar-dugme" aria-describedby="ar-aciklama">
-        <span>Odanızda görün</span>
-        <span class="olcek">1:1</span>
-      </button>
+    <section class="sahne" aria-label="3D model" data-t-attr="aria-label:sahne">
+      <model-viewer
+        src="models/teknik-vibrasyon.glb"
+        ios-src="models/teknik-vibrasyon.usdz"
+        poster="models/poster.webp"
+        loading="eager"
+        autoplay
+        alt="Çalışan yuvarlak vibrasyon makinesinin 3D modeli: yaylar üzerinde titreşen çelik kazan, içinde dönen aşındırıcı taşlar ve sabit mavi gövde."
+        a11y='{"front":"Önden görünüş","back":"Arkadan görünüş","left":"Soldan görünüş","right":"Sağdan görünüş","upper-front":"Üst önden görünüş","upper-back":"Üst arkadan görünüş","upper-left":"Üst soldan görünüş","upper-right":"Üst sağdan görünüş","lower-front":"Alt önden görünüş","lower-back":"Alt arkadan görünüş","lower-left":"Alt soldan görünüş","lower-right":"Alt sağdan görünüş","interaction-prompt":"Döndürmek için fareyi, dokunmayı veya ok tuşlarını kullanın"}'
+        data-t-attr="alt:modelAlt;a11y:modelA11y"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        ar-scale="fixed"
+        ar-placement="floor"
+        camera-controls
+        touch-action="pan-y"
+        camera-orbit="30deg 55deg 100%"
+        camera-target="auto 0.55m auto"
+        min-camera-orbit="auto 12deg 1.2m"
+        max-camera-orbit="auto 89deg 150%"
+        min-field-of-view="8deg"
+        shadow-intensity="1"
+        shadow-softness="0.8"
+        tone-mapping="neutral">
 
-      <div slot="progress-bar" class="yukleme">
-        <p id="yukleme-metni">Model yükleniyor</p>
-        <div class="cubuk" role="progressbar" aria-labelledby="yukleme-metni" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <!-- AR'ı sayfadaki kırmızı düğme başlatır; model-viewer'ın kendi düğmesi gizlenir. -->
+        <span slot="ar-button" hidden></span>
+
+        <div slot="progress-bar" class="yukleme">
+          <p id="yukleme-metni">Model yükleniyor</p>
+          <div class="cubuk" role="progressbar" aria-labelledby="yukleme-metni" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+
+        <!-- Yalnızca tarayıcı içi AR oturumunda, kamera görüntüsünün üstünde görünür. -->
+        <p class="ar-ipucu ar-ipucu-ara" data-t="ipucuAra">Telefonu zemine tutup yavaşça gezdirin.</p>
+        <p class="ar-ipucu ar-ipucu-yerlesti" data-t="ipucuYerlesti">Taşımak için makineyi sürükleyin, döndürmek için iki parmağınızı çevirin.</p>
+        <button type="button" slot="exit-webxr-ar-button" class="ar-kapat" data-t="arKapat">AR'ı kapat</button>
+
+        <div class="hata" role="alert">
+          <p class="hata-baslik"></p>
+          <p class="hata-metni"></p>
+          <button type="button" class="yeniden" data-t="yeniden">Yeniden dene</button>
+        </div>
+      </model-viewer>
+
+      <div class="kaide">
+        <div class="gorunumler" role="group" aria-label="Görünüm" data-t-attr="aria-label:gorunum">
+          <button type="button" aria-pressed="true" data-gorunum="genel" data-orbit="30deg 55deg 100%" data-target="auto 0.55m auto" data-fov="auto" data-t="genel">Tümü</button>
+          <button type="button" aria-pressed="false" data-gorunum="kazan" data-orbit="62deg 32deg 2.6m" data-target="0.3m 0.85m 0.02m" data-fov="26deg" data-t="kazan">Kazanın içi</button>
+          <button type="button" aria-pressed="false" data-gorunum="yaylar" data-orbit="14deg 80deg 2.2m" data-target="0.1m 0.53m 0.35m" data-fov="20deg" data-t="yaylar">Yaylar</button>
+        </div>
+        <div class="anlatim" aria-live="polite">
+          <p data-anlatim="genel" data-acik data-t="genelMetin">Gerçek ölçüsü: 1,64 × 1,65 m taban alanı, 1,21 m yükseklik.</p>
+          <p data-anlatim="kazan" data-t="kazanMetin">Parçalar aşındırıcı taşlarla birlikte döner. Çapak ve pürüz bu sürtünmeyle alınır.</p>
+          <p data-anlatim="yaylar" data-t="yaylarMetin">Kazan yayların üzerinde titreşir, alt gövde sabit kalır. Taşları hareket ettiren bu titreşimdir.</p>
+        </div>
       </div>
+    </section>
 
-      <!-- Yalnızca tarayıcı içi AR oturumunda, kamera görüntüsünün üstünde görünür. -->
-      <p class="ar-ipucu ar-ipucu-ara">Telefonu zemine tutup yavaşça gezdirin.</p>
-      <p class="ar-ipucu ar-ipucu-yerlesti">Taşımak için makineyi sürükleyin, döndürmek için iki parmağınızı çevirin.</p>
-      <button type="button" slot="exit-webxr-ar-button" class="ar-kapat">AR'ı kapat</button>
-
-      <div class="hata" role="alert">
-        <p class="hata-baslik"></p>
-        <p class="hata-metni"></p>
-        <button type="button" class="yeniden">Yeniden dene</button>
-      </div>
-    </model-viewer>
-
-    <div class="bilgi">
-      <div class="ar-var" id="ar-aciklama">
-        <p class="vurgu">Telefonu zemine tutup yavaşça gezdirin.</p>
-        <p>Makine gerçek boyutunda görünür, yaklaşık 2 × 2 m boş zemin gerekir.</p>
+    <div class="eylem">
+      <div class="ar-var">
+        <button type="button" class="ar-dugme" aria-describedby="ar-aciklama">
+          <span data-t="arDugme">AR ile görün</span>
+          <span class="olcek">1:1</span>
+        </button>
+        <p id="ar-aciklama" data-t="arAciklama">Telefonu zemine tutup yavaşça gezdirin. Makine gerçek boyutunda yerleşir; yaklaşık 2 × 2 m boş alan gerekir.</p>
       </div>
 
       <div class="ar-yok">
-        <p class="vurgu">Bu cihazda AR açılmıyor.</p>
-        <p id="ar-yok-metni">Makineyi burada döndürüp yakınlaştırabilirsiniz. Odanızda gerçek boyutunda görmek için bu sayfayı telefonunuzda açın; yaklaşık 2 × 2 m boş zemin gerekir.</p>
         <figure class="qr" hidden>
-          <img alt="Bu sayfayı açan QR kodu" width="168" height="168">
-          <figcaption>Telefonunuzun kamerasıyla okutun.</figcaption>
+          <img alt="Bu sayfayı açan QR kodu" data-t-attr="alt:qrAlt" width="148" height="148">
         </figure>
+        <div>
+          <h2 class="ar-yok-baslik"></h2>
+          <p class="ar-yok-metni"></p>
+        </div>
       </div>
 
       <p class="ar-durum" role="status"></p>
-      <noscript><p class="vurgu">3D görünüm ve AR için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+      <noscript><p>3D görünüm ve AR için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
     </div>
-  </section>
+  </main>
+</div>
 
-  <section class="taban" aria-labelledby="teknik">
-    <div class="serit"><h2 id="teknik">Teknik bilgiler</h2></div>
+<footer class="alt">
+  <div class="alt-ic">
+    <section aria-labelledby="hizmetler">
+      <h2 id="hizmetler" data-t="hizmetler">Fason yüzey işlem hizmetlerimiz</h2>
+      <dl>
+        <div><dt data-t="capak">Çapak alma</dt><dd data-t="capakMetin">Metal, zamak ve pirinç parçalarda üretimden kalan çapak ve pürüzleri giderir.</dd></div>
+        <div><dt data-t="parlatma">Parlatma</dt><dd data-t="parlatmaMetin">Çelik alaşımlarda gerilme korozyonu çatlamasını önlemek için uygulanır.</dd></div>
+        <div><dt data-t="yag">Yağ alma</dt><dd data-t="yagMetin">Üretim sırasında parçaların üzerinde kalan fazla yağı temizler.</dd></div>
+        <div><dt data-t="kromx">Krom-X</dt><dd data-t="kromxMetin">Çapak alma ve parlatmanın çok üst düzey kalitede yapılan hâlidir.</dd></div>
+      </dl>
+    </section>
 
-    <div class="taban-ic">
-      <table>
-        <tbody>
-          <tr><th scope="row">Kapasite</th><td>500 litre</td></tr>
-          <tr><th scope="row">Ağırlık</th><td>905 kg</td></tr>
-          <tr><th scope="row">Genişlik</th><td>1639 mm</td></tr>
-          <tr><th scope="row">Uzunluk</th><td>1635 mm</td></tr>
-          <tr><th scope="row">Yükseklik</th><td>1180 mm</td></tr>
-          <tr><th scope="row">Boşaltma yüksekliği</th><td>1019 mm</td></tr>
-          <tr><th scope="row">İç çap</th><td>1300 mm</td></tr>
-          <tr><th scope="row">İşlem alanı genişliği</th><td>370 mm</td></tr>
-          <tr><th scope="row">Motor gücü</th><td>4 kW</td></tr>
-          <tr><th scope="row">Motor devri</th><td>1500 d/d (50 Hz)</td></tr>
-        </tbody>
-      </table>
-
-      <figure class="plan">
-        <!-- Ölçek: 1 birim = 1/0,13 mm. 2000 mm = 260, 1639 mm = 213, 1635 mm = 212,6, 1300 mm = 169 -->
-        <svg viewBox="0 0 360 356" role="img" aria-label="Üstten görünüş: makine 1639 × 1635 mm yer kaplar, çevresindeki boş zemin 2 × 2 metredir.">
-          <rect class="zemin" x="36" y="40" width="260" height="260"/>
-          <rect class="ayak-izi" x="59.5" y="63.7" width="213" height="212.6"/>
-          <circle class="kazan" cx="166" cy="170" r="84.5"/>
-          <path class="eksen" d="M166 74v192M70 170h192"/>
-
-          <path class="uzanti" d="M36 34V14M296 34V14M59.5 282v48M272.5 282v48M278 63.7h48M278 276.3h48"/>
-          <path class="olcu" d="M36 20h260M59.5 324h213M320 63.7v212.6"/>
-          <path class="ok" d="M36 20l9-3v6zM296 20l-9-3v6zM59.5 324l9-3v6zM272.5 324l-9-3v6zM320 63.7l-3 9h6zM320 276.3l-3-9h6z"/>
-
-          <text x="166" y="13">2 m boş zemin</text>
-          <text x="166" y="344">1639 mm</text>
-          <text transform="translate(340 170) rotate(-90)">1635 mm</text>
-          <g class="etiket"><rect x="122" y="156" width="88" height="28"/><text x="166" y="175">Ø 1300 mm</text></g>
-        </svg>
-        <figcaption>Üstten görünüş, şematik. Kesikli çizgi AR için gereken boş zemini gösterir.</figcaption>
-      </figure>
-    </div>
-
-    <p class="dipnot">3D model, sayfadaki ölçülere göre hazırlanmış bir gösterimdir.</p>
-  </section>
-</main>
+    <section class="iletisim" aria-labelledby="iletisim">
+      <h2 id="iletisim" data-t="iletisim">Numune çalışması ve fiyat için</h2>
+      <p class="telefon"><a href="tel:+905324146094">0532 414 60 94</a></p>
+      <p><a href="mailto:teknikvibrasyon@gmail.com">teknikvibrasyon@gmail.com</a></p>
+      <address>Yenidoğan Mahallesi, Rami Kışla Cd.<br>Büyük Akman San. Sit. No: 77/29-30<br>34030 Bayrampaşa / İstanbul</address>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Teknik%20Vibrasyon%2C%20Rami%20K%C4%B1%C5%9Fla%20Cd.%20No%3A77%2C%2034030%20Bayrampa%C5%9Fa%2F%C4%B0stanbul" data-t="yolTarifi">Yol tarifi al</a></p>
+    </section>
+  </div>
+  <p class="dipnot"><span data-t="dipnot">3D model temsilidir.</span> <a href="https://teknikvibrasyon.com/">teknikvibrasyon.com</a></p>
+</footer>
 
 </body>
 </html>

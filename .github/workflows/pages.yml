@@ -27,11 +27,11 @@ jobs:
 
       - name: Yayınlanacak dosyaları topla
         run: |
-          for f in models/vrm500.glb models/vrm500.usdz models/poster.webp; do
+          for f in models/teknik-vibrasyon.glb models/teknik-vibrasyon.usdz models/poster.webp; do
             test -s "$f" || { echo "::error::Eksik dosya: $f"; exit 1; }
           done
           mkdir _site
-          cp index.html style.css main.js _site/
+          cp index.html style.css main.js logo.png favicon.png _site/
           cp -r models _site/
           if [ -f qr.svg ]; then cp qr.svg _site/; else echo "::warning::qr.svg yok, sayfa QR bloğunu göstermeyecek"; fi
 

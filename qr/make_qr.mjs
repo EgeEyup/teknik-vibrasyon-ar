@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Verilen adres için QR kodu üretir. Ek paket gerekmez (Node 18+).
 //
-//   node qr/make_qr.mjs https://ornek.github.io/vrm500-ar/
-//   node qr/make_qr.mjs https://ornek.github.io/vrm500-ar/ --ec Q
+//   node qr/make_qr.mjs https://ornek.github.io/teknik-vibrasyon-ar/
+//   node qr/make_qr.mjs https://ornek.github.io/teknik-vibrasyon-ar/ --ec Q
 //
 // Çıktı:  qr.svg            (site kökü, sayfa bunu gösterir)
 //         qr/qr-baski.png   (baskı için, 300 dpi)
