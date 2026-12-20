@@ -24,6 +24,7 @@ VRM 500 yuvarlak vibrasyonlu yüzey işlem makinesini tarayıcıda 3D gösteren,
 2. Ölçü birimi metre, zemin `y = 0` olmalı. AR'da boyut değiştirilemez, dosyadaki ölçü neyse o görünür.
 3. `poster.webp` saydam arka planlı ve `index.html` içindeki `camera-orbit` açısından alınmış olmalı; yoksa model açılırken görüntü sıçrar.
 4. Ölçüler değiştiyse `index.html` içindeki tabloyu ve üstten görünüş çizimini de güncelleyin.
+5. Çalışma animasyonu `.glb` içinde tek klip (`VRM500_Calisma`, 3 sn döngü) olmalı; sayfa ilk klibi `autoplay` ile oynatır. `.usdz` aynı hareketi taşır, iPhone kendiliğinden oynatır.
 
 ## QR kodu
 
